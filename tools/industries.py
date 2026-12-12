@@ -14,7 +14,7 @@ PHONE = "1300 418 637"
 HUB = {
     "title": "Industries | People Counting & Place Data for Every Place | ITESA",
     "description": "People, cyclist and vehicle counting for retail, hospitality, universities, libraries, parks, trails, streets and events across Australia.",
-    "image": "assets/img/photos/park-festival-crowd.jpg",
+    "image": "assets/img/photos/park-festival-day.jpg",
     "answer": {
         "eyebrow": "In short",
         "q": "Which industries does ITESA work with?",
@@ -54,8 +54,8 @@ INDUSTRIES = [
         "description": "People counting for retail stores and shopping centres. Measure visitor volumes, entrance activity, peak periods and utilisation with Place Performance.",
         "h1": "Retail people counting that shows <span class=\"grad\">when shoppers really come.</span>",
         "lead": "Measure visitor volumes, entrance activity, peak periods and utilisation across one store or a whole network, and plan staffing, layout and campaigns from real numbers.",
-        "image": "assets/img/photos/entrance-detection.jpg",
-        "image_alt": "Sensor view counting people walking through an entrance",
+        "image": "assets/img/photos/venue-entrance.jpg",
+        "image_alt": "Entrance to a gallery venue with a counting sensor beside the door",
         "image_pos": "50% 50%",
         "caption": "Entrance counting: every visit, in and out",
         "measure": [
@@ -71,7 +71,7 @@ INDUSTRIES = [
             "Compare visitation with your sales figures",
         ],
         "hardware": [
-            ("Entrance people counters", "Overhead sensors at each doorway count entries and exits. Privacy mode keeps images on the device.", "contact.html?interest=Place%20Performance"),
+            ("Entrance people counters", "Overhead sensors at each doorway count entries and exits. Privacy mode keeps images on the device.", "people-counters.html"),
             ("GD-300 portable towers", "Count pop-ups, car parks, markets and outdoor malls where there's nothing to mount to.", "towers.html#gd-300"),
             ("Place Performance", "Every store in one portfolio, with live occupancy, peak periods and scheduled reports.", "place-performance.html"),
         ],
@@ -125,8 +125,8 @@ INDUSTRIES = [
             "Light beer gardens, car parks and outdoor functions with battery towers",
         ],
         "hardware": [
-            ("Entrance people counters", "Count guests in and out at each door, with live occupancy for the whole venue.", "contact.html?interest=Place%20Performance"),
-            ("Battery event lighting", "Silent, low-emission LED light towers for outdoor areas and functions, for hire or purchase.", "lighting.html"),
+            ("Entrance people counters", "Count guests in and out at each door, with live occupancy for the whole venue.", "people-counters.html"),
+            ("Battery light towers", "Silent, low-emission LED light towers for outdoor areas and functions, for hire or purchase.", "lighting.html"),
             ("Place Performance", "Live occupancy, peak periods and reports across one venue or a group.", "place-performance.html"),
         ],
         "answer": {
@@ -177,7 +177,7 @@ INDUSTRIES = [
             "Measure open days and orientation week",
         ],
         "hardware": [
-            ("Building people counters", "Overhead counters at entrances and key spaces, with privacy mode on.", "contact.html?interest=Place%20Performance"),
+            ("Building people counters", "Overhead counters at entrances and key spaces, with privacy mode on.", "people-counters.html"),
             ("GD-300 portable towers", "Temporary counting for open days, orientation and outdoor campus events.", "towers.html#gd-300"),
             ("Place Performance", "Every building and campus in one portfolio, from site down to floor and zone.", "place-performance.html"),
         ],
@@ -230,7 +230,7 @@ INDUSTRIES = [
             "Compare libraries and centres across a council area",
         ],
         "hardware": [
-            ("Entrance and zone counters", "Overhead counters at doors and key zones, privacy mode on, health checked daily.", "contact.html?interest=Place%20Performance"),
+            ("Entrance and zone counters", "Overhead counters at doors and key zones, privacy mode on, health checked daily.", "people-counters.html"),
             ("Place Performance", "Floorplans, live occupancy, dwell and weekly visitation reports.", "place-performance.html"),
             ("GD-300 portable towers", "Count outdoor programs, festivals and pop-up libraries.", "towers.html#gd-300"),
         ],
@@ -266,9 +266,9 @@ INDUSTRIES = [
         "description": "Pedestrian counting for parks, reserves, foreshores and plazas. Measure park visitation and utilisation with battery-powered sensors and Place Performance.",
         "h1": "Measure how parks are used, <span class=\"grad\">no power required.</span>",
         "lead": "Count pedestrian activity and utilisation across parks, reserves, foreshores and plazas, with battery-powered sensors that go where there's no mains power.",
-        "image": "assets/img/photos/park-festival-crowd.jpg",
-        "image_alt": "People gathered in a city park with the skyline behind",
-        "image_pos": "55% 50%",
+        "image": "assets/img/photos/park-festival-day.jpg",
+        "image_alt": "Families gathered in an open park for a community event",
+        "image_pos": "50% 60%",
         "caption": "Parks and open spaces, measured live",
         "measure": [
             ("Pedestrian activity", "How many people use each park, path and entry point."),
@@ -318,8 +318,8 @@ INDUSTRIES = [
         "description": "Count cyclists and pedestrians on trails, shared paths and cycleways, including remote sites, with battery-powered sensors and Place Performance.",
         "h1": "Trail counters for walkers <span class=\"grad\">and riders.</span>",
         "lead": "Count cyclist and pedestrian volumes on trails, shared paths and cycleways, separately and by direction, even at remote sites far from power.",
-        "image": "assets/img/photos/trail-detection.jpg",
-        "image_alt": "Sensor detection zone over a walking trail",
+        "image": "assets/img/photos/rail-trail.jpg",
+        "image_alt": "Sealed rail trail running between vineyards",
         "image_pos": "50% 50%",
         "caption": "Pedestrians and cyclists, counted separately",
         "measure": [
@@ -440,7 +440,7 @@ INDUSTRIES = [
         ],
         "hardware": [
             ("GD-300 sensor towers", "Battery towers that hold counting sensors at every gate, set up in minutes.", "towers.html#gd-300"),
-            ("Battery event lighting", "Silent LED light towers your team can deploy, for hire or purchase.", "lighting.html"),
+            ("Battery light towers", "Silent LED light towers your team can deploy, for hire or purchase.", "lighting.html"),
             ("Place Performance", "Live attendance and occupancy on mobile, with post-event reports.", "place-performance.html"),
         ],
         "proof": True,
@@ -448,13 +448,13 @@ INDUSTRIES = [
             "q": "How does event crowd counting work?",
             "a": [
                 "Sensors at each gate, usually on battery-powered towers, count people entering and leaving. Place Performance adds the gates together to show total attendance and live occupancy on a phone.",
-                "At Clayton Festival for the City of Monash, ITESA counted 7,101 entries and 6,349 exits, with live occupancy available throughout the day.",
+                "ITESA has run this at festivals, council events, carols nights and community gatherings across Australia, giving organisers live occupancy throughout the day.",
             ],
             "facts": [
                 ("Measures", "Attendance, entries, exits, occupancy"),
                 ("Typical sites", "Festivals, markets, carols, community events"),
                 ("Hardware", "GD-300 towers, battery lighting"),
-                ("Example", "Clayton Festival: 7,101 entries"),
+                ("Mounting", "Towers, tripods, fences and poles"),
                 ("Platform", "Place Performance"),
             ],
         },

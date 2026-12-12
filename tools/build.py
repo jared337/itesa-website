@@ -23,6 +23,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from industries import HUB, INDUSTRIES  # noqa: E402
+from products import PRODUCT_PAGES  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://itesa.com.au"
@@ -30,13 +31,14 @@ PHONE_DISPLAY = "1300 418 637"
 PHONE_INTL = "+61-1300-418-637"
 EMAIL = "info@itesa.com.au"
 ADDRESS = {
-    "streetAddress": "Level 1, 54 Wellington St",
-    "addressLocality": "Collingwood",
+    "postOfficeBoxNumber": "PO Box 408",
+    "addressLocality": "Gisborne",
     "addressRegion": "VIC",
-    "postalCode": "3066",
+    "postalCode": "3437",
     "addressCountry": "AU",
 }
-ASSET_VERSION = "9"
+POSTAL = "PO Box 408, Gisborne Post Office, Gisborne VIC 3437"
+ASSET_VERSION = "12"
 
 e = html.escape
 
@@ -55,18 +57,20 @@ PAGES = {
         "name": "Home",
         "title": "ITESA | Sensor Towers, People Counting & Event Lighting",
         "description": "ITESA supplies portable sensor towers, people counting, battery event lighting and diesel-free power across Australia, connected to Place Performance.",
-        "image": "assets/img/photos/park-festival-crowd.jpg",
+        "image": "assets/img/photos/park-festival-day.jpg",
         "answer": {
             "eyebrow": "In short",
             "q": "What does ITESA do?",
             "a": [
-                "ITESA is a Melbourne-based company that supplies, deploys and supports the hardware behind smart places. That means portable sensor towers, people, cyclist and vehicle counting, battery-powered event lighting and clean portable power.",
-                "ITESA is the Australian distributor for G-COMIN, and its hardware feeds the Place Performance platform. Place Performance turns measured activity into live data and insights for councils, venues and event organisers.",
+                "ITESA is a Melbourne-based company operating Australia-wide, specialising in the supply, deployment and support of technology for smarter places and events.",
+                "We provide portable sensor towers, people, cyclist and vehicle counting systems, battery-powered event lighting and portable power solutions. From temporary event installations to permanent infrastructure, we deliver the hardware, integration and on-the-ground support needed to make it work.",
+                "Through Place Performance, collected data is transformed into live information, reporting and actionable insights for councils, venues, businesses and event organisers.",
+                "We bring the hardware, technology and intelligence together to help places perform better.",
             ],
             "facts": [
-                ("Based in", "Collingwood, Melbourne VIC"),
+                ("Based in", "Melbourne region, warehouse in Gisborne VIC"),
                 ("Coverage", "Supply, installation and support Australia-wide"),
-                ("Hardware", "GD-300 and GD-500 sensor towers, LED lighting, batteries"),
+                ("Hardware", "Sensor towers, people counters, IoT sensors, light towers, portable power"),
                 ("Measures", "People, cyclists, vehicles, occupancy and movement"),
                 ("Options", "Purchase, hire or fully managed deployment"),
                 ("Platform", "Place Performance analytics"),
@@ -75,7 +79,7 @@ PAGES = {
         "faq_title": "Frequently asked questions",
         "faqs": [
             ("What does ITESA do?",
-             "ITESA supplies, installs and supports the hardware that makes places smarter, more efficient and greener. That includes portable sensor towers, people, cyclist and vehicle counting systems, battery LED event lighting and portable power. The data from ITESA hardware flows into the Place Performance platform for live reporting and analysis."),
+             "ITESA supplies, deploys and supports the technology that makes places and events smarter, more efficient and greener. That includes portable sensor towers, people, cyclist and vehicle counting systems, IoT sensors, battery-powered event lighting and portable power. Data from ITESA hardware flows into the Place Performance platform for live reporting and insights."),
             ("What is Place Performance and how does it relate to ITESA?",
              "Place Performance is the software and analytics platform that helps organisations see, understand and manage their places. ITESA provides the hardware and infrastructure underneath it: the towers, sensors, lighting and power. Together they give you one connected path from sensor to insight."),
             ("Can I buy ITESA's sensor towers outright?",
@@ -89,9 +93,9 @@ PAGES = {
             ("Do the towers need mains power or cabling?",
              "No. The towers run on swappable battery packs, and the GD-500 adds solar-assisted charging. There's no need for trenching, fixed poles or a generator, so they can go up in minutes at temporary or remote sites."),
             ("Where does ITESA operate?",
-             "ITESA is based in Collingwood, Melbourne, and supplies, installs and supports equipment Australia-wide."),
+             "ITESA is a Melbourne-based company with its warehouse in Gisborne, Victoria. We supply, install and support equipment Australia-wide."),
             ("Which events has ITESA worked on?",
-             "ITESA has counted and measured attendance at events including Clayton Festival and Monash Carols by Candlelight (City of Monash), Sustainable BNE Festival, The Man from Snowy River Bush Festival, Sunshine Lunar New Year, Spudfest, Ballarat Heritage Festival and Ballarat Begonia Festival."),
+             "ITESA has counted and measured attendance at festivals, council events, carols nights and community gatherings across Australia, including Sustainable BNE Festival, The Man from Snowy River Bush Festival, Sunshine Lunar New Year, Spudfest, Ballarat Heritage Festival and Ballarat Begonia Festival."),
         ],
     },
     "towers.html": {
@@ -133,35 +137,38 @@ PAGES = {
             ("Do the towers work with Place Performance?",
              "Yes. When supplied with ITESA sensors, towers are configured to report into Place Performance, so counts and occupancy appear in dashboards and live mobile reports from day one."),
             ("Who makes the GD-300 and GD-500?",
-             "Both towers are part of the MateGo series made by G-COMIN. ITESA is an Australian distributor for G-COMIN and provides local supply, deployment and support."),
+             "Both towers are part of the MateGo series made by G-COMIN, one of ITESA's technology partners. ITESA provides local supply, deployment and support in Australia."),
             ("Do you install and support the towers?",
              "Yes. ITESA offers site assessment, installation, commissioning, training and ongoing local support Australia-wide."),
         ],
     },
     "lighting.html": {
         "key": "lighting",
-        "name": "Lighting",
-        "title": "Battery LED Light Tower Hire & Sales | ITESA",
-        "description": "Hire or buy battery-powered G-COMIN LED light towers and work lights for events in Australia. Silent, diesel-free event lighting that your own team can deploy.",
+        "name": "Light Towers",
+        "title": "Battery Light Towers: TL-600, TL-500 Hire & Sales | ITESA",
+        "description": "Hire or buy G-COMIN TL-600 and TL-500 battery light towers and TL-300 and PL-300 work lights in Australia. Silent, diesel-free event lighting.",
         "image": "assets/img/photos/concert-crowd-night.jpg",
         "answer": {
             "eyebrow": "In short",
             "q": "Why use battery light towers instead of diesel?",
             "a": [
                 "Battery LED light towers run silently, with no exhaust and no refuelling, so they suit residential areas, parks and night events.",
-                "They're compact enough for event teams to deploy themselves, which cuts labour and delivery costs. And G-COMIN's interchangeable batteries also power ITESA's sensor towers.",
+                "ITESA stocks the G-COMIN TL-600 and TL-500 mobile light towers and the TL-300 and PL-300 work lights. They're compact enough for event teams to deploy themselves, which cuts labour and delivery costs. Other G-COMIN models can be supplied on request.",
             ],
             "facts": [
                 ("Options", "Hire or purchase"),
                 ("Fuel", "None, battery-powered"),
                 ("Noise", "No engine noise"),
-                ("Range", "Light towers, work lights, remote PTZ lights"),
+                ("Stocked", "TL-600, TL-500 light towers; TL-300, PL-300 work lights"),
+                ("On request", "TL-400, TL-200, TL-100, PL-200, PS-200, PTZ lights"),
                 ("Batteries", "Interchangeable across G-COMIN equipment"),
                 ("Deployment", "Self-deploy or ITESA-installed"),
             ],
         },
-        "faq_title": "Event lighting FAQs",
+        "faq_title": "Light tower FAQs",
         "faqs": [
+            ("Which light towers does ITESA offer?",
+             "ITESA stocks the G-COMIN TL-600 (70V, up to 105,000 lm and a 6.0 m mast) and TL-500 (24V, up to 65,000 lm and a 5.3 m mast) mobile light towers, plus the TL-300 and PL-300 portable work lights. The TL-400, TL-200, TL-100, PL-200, PS-200 and PTZ lights can be supplied on request."),
             ("Can I hire battery light towers for a single event?",
              "Yes. ITESA hires battery LED light towers and work lights for single events, multi-day festivals and seasonal programs. Units arrive charged and ready to deploy."),
             ("Can our own event team set up the lights?",
@@ -180,16 +187,18 @@ PAGES = {
     },
     "power.html": {
         "key": "power",
-        "name": "Battery Power",
-        "title": "Battery Power: Diesel Generator Alternative | ITESA",
-        "description": "ITESA is bringing portable battery power stations to Australia to reduce or replace diesel generators at events and in public spaces. Register your interest.",
+        "name": "Event Power",
+        "title": "Event Power: Battery Alternative to Diesel Generators | ITESA",
+        "description": "Portable battery power for events: quieter, no exhaust at the point of use and no refuelling. ITESA's solution is coming soon. Register your interest.",
         "image": "assets/img/photos/festival-crowd-day.jpg",
         "answer": {
             "eyebrow": "In short",
             "q": "Can battery power replace a diesel generator at events?",
             "a": [
-                "For many event loads, such as stalls, information booths, PA, ticketing and lighting, a portable battery power station can reduce or replace a diesel generator. It gives silent, emission-free power at the point of use.",
-                "ITESA is finalising its battery power product with the manufacturer and is taking registrations of interest now.",
+                "For many event applications, yes. Stalls, information booths, ticketing systems, small PA setups and event lighting can often operate using portable battery power instead of traditional diesel generators.",
+                "The result is quieter operation, no exhaust emissions at the point of use and no need for regular fuel deliveries or refuelling.",
+                "ITESA is currently finalising its portable battery power solution with its manufacturing partner. We're inviting councils, event organisers and equipment operators to register their interest ahead of its release.",
+                "Interested in a cleaner way to power your next event? Get in touch with ITESA to register your interest.",
             ],
             "facts": [
                 ("Status", "Coming soon"),
@@ -198,7 +207,7 @@ PAGES = {
                 ("Register", f"{EMAIL} or {PHONE_DISPLAY}"),
             ],
         },
-        "faq_title": "Battery power FAQs",
+        "faq_title": "Event power FAQs",
         "faqs": [
             ("When will ITESA's battery power stations be available?",
              "ITESA has chosen the device and is in final discussions with the manufacturer. Register your interest and you'll be among the first to receive specifications, pricing and availability."),
@@ -217,7 +226,7 @@ PAGES = {
         "name": "Place Performance",
         "title": "Place Performance: Place Intelligence Analytics | ITESA",
         "description": "Place Performance turns people, cyclist and vehicle counts into live dashboards, occupancy and insights for councils, venues and events.",
-        "image": "assets/img/photos/dashboards.png",
+        "image": "assets/img/place-performance/place-site.jpg",
         "answer": {
             "eyebrow": "In short",
             "q": "What is Place Performance?",
@@ -232,7 +241,6 @@ PAGES = {
                 ("Hardware", "ITESA towers and sensors"),
                 ("Reports", "PDF, CSV and scheduled reports"),
                 ("Devices", "Status, uptime and alerts per sensor"),
-                ("Example", "Clayton Festival: 7,101 entries counted"),
             ],
         },
         "faq_title": "Place Performance FAQs",
@@ -242,7 +250,7 @@ PAGES = {
             ("Does Place Performance identify people?",
              "No. Place Performance is built around measuring activity, not identifying individuals. Where the sensing technology supports it, data is processed at the edge, so only the counts and movement data needed are collected."),
             ("Can I see live data during an event?",
-             "Yes. Event staff can watch entries, exits and current occupancy update live on a mobile report. At Clayton Festival, the City of Monash used this to track attendance throughout the day."),
+             "Yes. Event staff can watch entries, exits and current occupancy update live on a mobile report, so they can manage capacity as the day unfolds."),
             ("What insights does Place Performance provide?",
              "It shows patterns and recurring activity, peak periods, space utilisation, movement through spaces and changes over time. That supports planning, operations, investment decisions and place management."),
             ("Which hardware works with Place Performance?",
@@ -262,34 +270,37 @@ PAGES = {
     "about.html": {
         "key": "about",
         "name": "About",
-        "title": "About ITESA | Smart Place Hardware, Melbourne",
-        "description": "ITESA is a Melbourne-based provider of sensor towers, people counting, event lighting and battery power, and an Australian distributor for G-COMIN.",
-        "image": "assets/img/photos/park-festival-crowd.jpg",
+        "title": "About ITESA | Technology for Smarter Places, Melbourne",
+        "description": "ITESA is a Melbourne-based technology and infrastructure company supplying people counting, sensor towers, event lighting and portable power Australia-wide.",
+        "image": "assets/img/photos/park-festival-day.jpg",
         "answer": {
             "eyebrow": "In short",
             "q": "Who is ITESA?",
             "a": [
-                "ITESA is an Australian company based in Collingwood, Melbourne. It designs, supplies, installs and supports measurement and site infrastructure for places: people, cyclist and vehicle counting, portable sensor towers, battery event lighting and clean power.",
-                "ITESA is technology independent. It works with partners including G-COMIN, Rayven, Viscando, SensMax and FootfallCam, and it's the hardware arm behind Place Performance.",
+                "ITESA is an Australian technology and infrastructure company based in Melbourne, servicing customers Australia-wide.",
+                "We design, supply, install and support technology and infrastructure that help places operate smarter, more efficiently and sustainably. Our solutions include people, cyclist and vehicle counting, portable sensor towers, battery-powered event lighting and clean portable power.",
+                "ITESA is technology independent, working with a range of specialist technology partners to deliver the right solution for each application. Our technology ecosystem includes Rayven, Viscando, SensMax, G-COMIN, FootfallCam and Milesight.",
+                "We also work alongside Place Performance, connecting sensing technology and physical infrastructure with live data, analytics and actionable insights.",
             ],
             "facts": [
-                ("Office", "Level 1, 54 Wellington St, Collingwood VIC"),
+                ("Warehouse", "Gisborne, Victoria"),
+                ("Postal", "PO Box 408, Gisborne VIC 3437"),
                 ("Coverage", "Australia-wide"),
                 ("Sectors", "Councils, events, venues, retail, universities, libraries"),
                 ("Outdoors", "Parks, trails, streets and precincts"),
-                ("Distributor", "G-COMIN towers, lighting and batteries"),
+                ("Partners", "Rayven, Viscando, SensMax, G-COMIN, FootfallCam, Milesight"),
             ],
         },
         "faq_title": "About ITESA FAQs",
         "faqs": [
             ("Where is ITESA based?",
-             f"ITESA's office is at Level 1, 54 Wellington St, Collingwood, Victoria 3066. We supply, install and support projects across Australia. Call {PHONE_DISPLAY} or email {EMAIL}."),
+             f"ITESA is a Melbourne-based company with its warehouse in Gisborne, Victoria. Our postal address is {POSTAL}. We supply, install and support projects across Australia. Call {PHONE_DISPLAY} or email {EMAIL}."),
             ("Which industries does ITESA work with?",
              "ITESA works with local councils, event organisers, retail, hospitality, universities, libraries and community facilities, and the managers of parks, open spaces, trails, cycling routes, streets and precincts."),
             ("Is ITESA tied to one technology brand?",
-             "No. ITESA is technology independent. We start with what you need to understand and select the sensing technology to suit the environment, working with established partners such as Viscando, SensMax, FootfallCam and Rayven."),
-            ("Is ITESA a G-COMIN distributor?",
-             "Yes. ITESA is an Australian distributor for G-COMIN portable equipment stands, mobile lighting and interchangeable battery systems."),
+             "No. ITESA is technology independent. We start with what you need to understand and select the sensing technology to suit the environment, working with specialist partners including Rayven, Viscando, SensMax, G-COMIN, FootfallCam and Milesight."),
+            ("Can I buy ITESA's equipment outright?",
+             "Yes. By moving to standardised, modular sensor towers and hardware, ITESA now offers equipment to purchase, own and operate yourself. You can also engage ITESA for deployment and support, and connect to Place Performance for ongoing analytics and reporting."),
             ("What support does ITESA provide after installation?",
              "ITESA provides commissioning, training, maintenance, servicing and ongoing local technical support. As your needs change, systems can be expanded or adjusted without starting again."),
         ],
@@ -299,7 +310,7 @@ PAGES = {
         "name": "Contact",
         "title": "Contact ITESA | Quotes for Towers, Counting & Lighting",
         "description": f"Contact ITESA on {PHONE_DISPLAY} or {EMAIL} for quotes on sensor towers, people counting, event lighting hire and battery power anywhere in Australia.",
-        "image": "assets/img/photos/park-festival-crowd.jpg",
+        "image": "assets/img/photos/park-festival-day.jpg",
         "answer": {
             "eyebrow": "In short",
             "q": "How do I get a quote from ITESA?",
@@ -310,7 +321,8 @@ PAGES = {
             "facts": [
                 ("Phone", PHONE_DISPLAY),
                 ("Email", EMAIL),
-                ("Office", "Level 1, 54 Wellington St, Collingwood VIC 3066"),
+                ("Warehouse", "Gisborne, Victoria"),
+                ("Postal", "PO Box 408, Gisborne VIC 3437"),
                 ("Coverage", "Australia-wide"),
             ],
         },
@@ -332,10 +344,12 @@ CHEVRON = '<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.
 
 # (label, id, page keys that mark it active, columns, items[(href, title, text)], footer link or None)
 MENUS = [
-    ("Hardware", "hardware", {"towers", "lighting", "power"}, 1, [
+    ("Hardware", "hardware", {"towers", "lighting", "power", "counters", "iot"}, 2, [
         ("towers.html", "Sensor Towers", "GD-300 and GD-500 portable battery masts"),
-        ("lighting.html", "Event Lighting", "Battery LED light towers for hire or sale"),
-        ("power.html", "Battery Power", "Diesel-free power for events. Coming soon"),
+        ("people-counters.html", "People Counters", "FootfallCam and Milesight 3D counters"),
+        ("lighting.html", "Light Towers", "TL-600, TL-500 and work lights for hire or sale"),
+        ("iot-sensors.html", "IoT Sensors", "Milesight EM300 LoRaWAN sensors"),
+        ("power.html", "Event Power", "Battery power for events. Coming soon"),
     ], ("towers.html#compare", "Compare GD-300 and GD-500")),
     ("Software", "software", {"platform"}, 1, [
         ("place-performance.html", "Place Performance", "The platform to see, understand and manage places"),
@@ -352,15 +366,12 @@ NAV_AFTER = [
 ]
 
 EVENTS = [
-    ("clayton-festival.jpg", "Clayton Festival, City of Monash", ""),
-    ("monash-carols.jpg", "Monash Carols by Candlelight", ""),
     ("sustainable-bne-festival.jpg", "Sustainable BNE Festival", "contain"),
     ("man-from-snowy-river.png", "The Man from Snowy River Bush Festival", "contain"),
     ("sunshine-lunar-new-year.png", "Sunshine Lunar New Year", ""),
     ("spudfest.webp", "Spudfest", ""),
     ("ballarat-heritage-festival.jpg", "Ballarat Heritage Festival", "contain"),
     ("ballarat-begonia-festival.jpg", "Ballarat Begonia Festival", ""),
-    ("monash-family-fun-day.jpg", "Monash Family Fun Day", ""),
     ("halloween-2024.jpg", "Halloween 2024", ""),
     ("be-bold-2025.jpg", "Be Bold 2025", ""),
 ]
@@ -371,6 +382,7 @@ PARTNERS = [
     ("https://viscando.com/", "viscando.png", "Viscando"),
     ("https://sensmax.eu/", "sensmax.png", "SensMax"),
     ("https://www.footfallcam.com/", "footfallcam.svg", "FootfallCam"),
+    ("https://www.milesight.com/", "milesight.png", "Milesight"),
 ]
 
 PRODUCTS = [
@@ -401,12 +413,12 @@ def head_block(file, p):
     canonical = url(file)
     img = SITE + "/" + p["image"]
     org = {
-        "@type": ["Organization", "LocalBusiness"],
+        "@type": "Organization",
         "@id": SITE + "/#org",
         "name": "ITESA",
         "url": SITE + "/",
         "logo": SITE + "/assets/img/itesa-logo.svg",
-        "image": SITE + "/assets/img/photos/park-festival-crowd.jpg",
+        "image": SITE + "/assets/img/photos/park-festival-day.jpg",
         "description": "ITESA supplies, deploys and supports portable sensor towers, people, cyclist and vehicle counting, battery event lighting and clean portable power, connected to the Place Performance platform.",
         "telephone": PHONE_INTL,
         "email": EMAIL,
@@ -456,6 +468,15 @@ def head_block(file, p):
                                for n, (a, b) in enumerate(i["steps"])]})
         graph.append({"@type": "DefinedTermSet", "@id": canonical + "#terms", "name": f"{i['name']} key terms",
                       "hasDefinedTerm": [{"@type": "DefinedTerm", "name": a, "description": b} for a, b in i["terms"]]})
+    if p.get("product_page"):
+        pp = p["product_page"]
+        folder = "counters" if pp["key"] == "counters" else "iot"
+        for b in pp["brands"]:
+            brand = "FootfallCam" if "FootfallCam" in b["name"] else "Milesight"
+            for img, alt, tag, name, desc, specs in b["products"]:
+                graph.append({"@type": "Product", "name": f"{brand} {name}", "description": desc,
+                              "image": f"{SITE}/assets/img/products/{folder}/{img}", "brand": {"@type": "Brand", "name": brand},
+                              "category": html.unescape(tag)})
     if file == "lighting.html":
         graph.append({"@type": "Service", "name": "Battery LED event lighting hire and sales", "serviceType": "Event lighting hire",
                       "provider": {"@id": SITE + "/#org"}, "areaServed": {"@type": "Country", "name": "Australia"}})
@@ -514,7 +535,7 @@ def header_block(p):
     return f"""
   <div class="topbar">
     <div class="container">
-      <span class="hide-sm">Australian distributor of G-COMIN portable towers, lighting and power</span>
+      <span class="hide-sm">Sensor towers, people counting, lighting and portable power, Australia-wide</span>
       <div class="links">
         <a href="tel:1300418637">{PHONE_DISPLAY}</a>
         <a href="mailto:{EMAIL}">{EMAIL}</a>
@@ -549,8 +570,10 @@ def footer_block():
           <ul>
             <li><a href="towers.html#gd-300">GD-300 Sensor Tower</a></li>
             <li><a href="towers.html#gd-500">GD-500 Power Mast</a></li>
-            <li><a href="lighting.html">Event Lighting Hire</a></li>
-            <li><a href="power.html">Battery Power</a></li>
+            <li><a href="people-counters.html">People Counters</a></li>
+            <li><a href="iot-sensors.html">IoT Sensors</a></li>
+            <li><a href="lighting.html">Light Towers</a></li>
+            <li><a href="power.html">Event Power</a></li>
           </ul>
         </div>
         <div>
@@ -571,7 +594,7 @@ def footer_block():
             <ul>
               <li><a href="tel:1300418637">{PHONE_DISPLAY}</a></li>
               <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
-              <li>Level 1, 54 Wellington St<br>Collingwood VIC 3066</li>
+              <li>PO Box 408<br>Gisborne VIC 3437</li>
             </ul>
           </address>
         </div>
@@ -737,14 +760,14 @@ def industry_page(i):
       <div class="container">
         <div class="section-head reveal">
           <div class="eyebrow">Proven in the field</div>
-          <h2>Clayton Festival, City of Monash.</h2>
-          <p>ITESA counted every gate and gave organisers live occupancy on their phones throughout the day.</p>
+          <h2>Years of real-world event deployments.</h2>
+          <p>ITESA has counted gates at festivals, council events, carols nights and community gatherings, giving organisers live occupancy on their phones throughout the day.</p>
         </div>
         <div class="stats reveal">
-          <div class="stat"><b>7,101</b><span>Entries counted</span></div>
-          <div class="stat"><b>6,349</b><span>Exits counted</span></div>
-          <div class="stat"><b>752</b><span>People on site at the time of the live report</span></div>
-          <div class="stat"><b>11<em>+</em></b><span>Festivals and events measured</span></div>
+          <div class="stat"><b>Live</b><span>Entries, exits and occupancy on mobile</span></div>
+          <div class="stat"><b>In &amp; out</b><span>Every gate counted in both directions</span></div>
+          <div class="stat"><b>Any site</b><span>Towers, tripods, fences and poles</span></div>
+          <div class="stat"><b>8<em>+</em></b><span>Festivals and events shown below</span></div>
         </div>
       </div>
     </section>
@@ -879,6 +902,79 @@ def hub_page():
         phone=PHONE_DISPLAY)
 
 
+
+def product_page(pp):
+    def card(folder, img, alt, tag, name, desc, specs):
+        li = "".join(f"<li>{e(s)}</li>" for s in specs)
+        return f"""
+          <article class="pcard reveal">
+            <div class="pimg"><img src="assets/img/products/{folder}/{img}" alt="{e(alt)}" loading="lazy"></div>
+            <div class="pbody">
+              <div class="ptag">{tag}</div>
+              <h3>{e(name)}</h3>
+              <p>{e(desc)}</p>
+              <ul>{li}</ul>
+            </div>
+          </article>"""
+    folder = "counters" if pp["key"] == "counters" else "iot"
+    brands = "".join(
+        f"""
+        <div class="brand-row reveal"><img src="{b['logo']}" alt="{e(b['name'])}"><p>{e(b['intro'])}</p></div>
+        <div class="pgrid">{"".join(card(folder, *x) for x in b["products"])}
+        </div>"""
+        for b in pp["brands"]
+    )
+    steps = "".join(f"\n          <li class=\"step\"><h3>{e(a)}</h3><p>{e(b)}</p></li>" for a, b in pp["steps"])
+    interest = pp["interest"].replace(" ", "%20")
+    body = f"""
+    <section class="hero page-hero">
+      <div class="grid-bg"></div>
+      <div class="container">
+        <div>
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span aria-current="page">{e(pp["name"])}</span></nav>
+          <div class="eyebrow">{e(pp["eyebrow"])}</div>
+          <h1>{pp["h1"]}</h1>
+          <p class="lead">{e(pp["lead"])}</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="contact.html?interest={interest}">Get a quote <span class="arrow">→</span></a>
+            <a class="btn btn-ghost" href="#range">See the range</a>
+          </div>
+        </div>
+        <div class="illo-panel product-shot"><img src="{pp["hero_img"]}" alt="{e(pp["hero_alt"])}" fetchpriority="high"></div>
+      </div>
+    </section>
+
+    <!-- build:answer --><!-- /build:answer -->
+
+    <section id="range" class="paper">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">The range</div>
+          <h2>{e(pp["name"])} we supply.</h2>
+        </div>{brands}
+        <p class="form-note" style="margin-top:22px">{e(pp["note"])}</p>
+      </div>
+    </section>
+
+    <section id="how-it-works">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">How it works</div>
+          <h2>From site assessment to live data.</h2>
+        </div>
+        <ol class="steps reveal">{steps}
+        </ol>
+      </div>
+    </section>
+"""
+    top = PAGE_TOP.replace('data-page="industries"', 'data-page="hardware"').replace(
+        "generated by tools/build.py from tools/industries.py", "generated by tools/build.py from tools/products.py")
+    bottom = PAGE_BOTTOM.format(cta_h=e(pp["cta"]),
+                                cta_p="Tell us about your site and we'll recommend the right hardware and set-up.",
+                                phone=PHONE_DISPLAY).replace("interest=People%20counting", f"interest={interest}")
+    return top + body + bottom
+
+
 def generate_pages():
     """Write the industry pages and register them in PAGES."""
     (ROOT / "industries.html").write_text(hub_page(), encoding="utf-8", newline="")
@@ -890,6 +986,13 @@ def generate_pages():
             "title": i["title"], "description": i["description"], "image": i["image"],
             "answer": {"eyebrow": "In short", **i["answer"]},
             "faq_title": f"{i['keyword']} FAQs", "faqs": i["faqs"], "industry": i,
+        }
+    for pp in PRODUCT_PAGES:
+        (ROOT / pp["file"]).write_text(product_page(pp), encoding="utf-8", newline="")
+        PAGES[pp["file"]] = {
+            "key": pp["key"], "name": pp["name"], "title": pp["title"], "description": pp["description"],
+            "image": pp["image"], "answer": {"eyebrow": "In short", **pp["answer"]},
+            "faq_title": pp["faq_title"], "faqs": pp["faqs"], "product_page": pp,
         }
 
 
