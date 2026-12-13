@@ -220,7 +220,7 @@
 
   /* ---------- Enquiry form ----------
      Sends through Web3Forms (https://web3forms.com). The access key in contact.html
-     decides where enquiries are delivered. Until a real key is in place, the form
+     decides where enquiries are delivered; keys in the form's data-copy-keys get a copy too. Until a real key is in place, the form
      falls back to opening the visitor's email app. */
   const params = new URLSearchParams(location.search);
   const pre = params.get("interest");
@@ -275,12 +275,14 @@
     const label = btn.innerHTML;
     btn.disabled = true;
     btn.textContent = "Sending…";
-    fetch("https://api.web3forms.com/submit", {
+    const send = (k) => fetch("https://api.web3forms.com/submit", {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(payload),
-    })
-      .then((r) => r.json().catch(() => ({})).then((j) => (r.ok && j.success ? j : Promise.reject(j))))
+      body: JSON.stringify({ ...payload, access_key: k }),
+    }).then((r) => r.json().catch(() => ({})).then((j) => (r.ok && j.success ? j : Promise.reject(j))));
+    // Extra copies (data-copy-keys) are sent alongside; only the main key decides success.
+    (form.dataset.copyKeys || "").split(/[\s,]+/).filter(Boolean).forEach((k) => send(k).catch(() => {}));
+    send(key)
       .then(() => {
         form.querySelectorAll("input:not([type=hidden]):not([type=radio]):not(.hp), textarea").forEach((f) => {
           if (f.type === "checkbox") f.checked = false; else f.value = "";

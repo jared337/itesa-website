@@ -68,7 +68,7 @@ Removed on 12 Dec 2026 because they weren't licensed or couldn't be verified: `p
 - **Client permission**: City of Monash content and logos were removed on request (Dec 2026). Confirm the remaining event organisers are happy for their logos to be shown.
 - **Address**: ITESA now operates from its warehouse in Gisborne. Postal: PO Box 408, Gisborne Post Office, Gisborne VIC 3437. The structured data uses `Organization` (not `LocalBusiness`) because a PO box isn't a storefront.
 - **Brand name**: the manufacturer's site brands itself "G-COMIN" (co-ming.com), while the brief says "C-Coming". The site uses G-COMIN. Confirm with the client.
-- **Contact form**: sends through Web3Forms (web3forms.com). The access key in `contact.html` belongs to Kevin's Web3Forms account, so enquiries are delivered to his inbox. To change who receives them, change the email on that Web3Forms account or swap in a new key.
+- **Contact form**: sends through Web3Forms (web3forms.com). The `access_key` in `contact.html` is Kevin's account (main recipient). The form's `data-copy-keys` holds Jared's key, so a separate copy goes to him. Change recipients by changing the email on those Web3Forms accounts or swapping keys.
 - **Place Performance**: linked to https://placeperformance.ai/ from the Software menu and the Place Performance page.
 - **Industry pages**: Universities and Libraries use Place Performance demo screenshots as hero images, and Trails uses a CC0 rail trail photo. Swap in real ITESA photos of those deployments when available. Old site's `/our-services/` should 301 to `/industries.html`.
 - **Specs**: GD-300 (9.0 kg, 3.1 m, 6–150+ hrs) and GD-500 (5.0 m, 3 × D24-500, solar-assisted) are taken from co-ming.com. Recheck them before launch.
