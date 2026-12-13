@@ -38,7 +38,7 @@ ADDRESS = {
     "addressCountry": "AU",
 }
 POSTAL = "PO Box 408, Gisborne Post Office, Gisborne VIC 3437"
-ASSET_VERSION = "14"
+ASSET_VERSION = "16"
 
 e = html.escape
 
