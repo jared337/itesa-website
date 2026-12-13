@@ -219,8 +219,9 @@
   }
 
   /* ---------- Enquiry form ----------
-     No backend yet: the form opens the visitor's email app with the enquiry filled in.
-     Swap this for a form service (HubSpot, Formspree, etc.) when the site goes live. */
+     Sends through Web3Forms (https://web3forms.com). The access key in contact.html
+     decides where enquiries are delivered. Until a real key is in place, the form
+     falls back to opening the visitor's email app. */
   const params = new URLSearchParams(location.search);
   const pre = params.get("interest");
   if (pre) document.querySelectorAll('.interest input').forEach((i) => { if (i.value === pre) i.checked = true; });
@@ -242,18 +243,51 @@
     });
     if (first) { first.focus(); return; }
     const d = new FormData(form);
+    if (d.get("botcheck")) return; // spam bot filled the hidden field
     const interests = d.getAll("interest").join(", ") || "General enquiry";
-    const body = [
-      `Name: ${d.get("name")}`,
-      `Organisation: ${d.get("org") || "-"}`,
-      `Email: ${d.get("email")}`,
-      `Phone: ${d.get("phone") || "-"}`,
-      `Interested in: ${interests}`,
-      `Purchase or hire: ${d.get("mode")}`,
-      "",
-      d.get("message"),
-    ].join("\n");
-    location.href = `mailto:info@itesa.com.au?subject=${encodeURIComponent("Website enquiry: " + interests)}&body=${encodeURIComponent(body)}`;
-    document.querySelector(".form-success").style.display = "block";
+    const ok = form.querySelector(".form-success"), err = form.querySelector(".form-error");
+    const btn = form.querySelector('button[type="submit"]');
+    ok.style.display = err.style.display = "none";
+
+    const key = d.get("access_key") || "";
+    if (!key || key.startsWith("YOUR_")) {
+      const body = [`Name: ${d.get("name")}`, `Organisation: ${d.get("org") || "-"}`, `Email: ${d.get("email")}`,
+        `Phone: ${d.get("phone") || "-"}`, `Interested in: ${interests}`, `Purchase or hire: ${d.get("mode")}`, "", d.get("message")].join("\n");
+      location.href = `mailto:kevin@itesa.com.au?subject=${encodeURIComponent("Website enquiry: " + interests)}&body=${encodeURIComponent(body)}`;
+      return;
+    }
+
+    const payload = {
+      access_key: key,
+      subject: `Website enquiry: ${interests}`,
+      from_name: "ITESA website",
+      replyto: d.get("email"),
+      Name: d.get("name"),
+      Organisation: d.get("org") || "-",
+      Email: d.get("email"),
+      Phone: d.get("phone") || "-",
+      "Interested in": interests,
+      "Purchase or hire": d.get("mode"),
+      Message: d.get("message"),
+      Page: location.href,
+      botcheck: false,
+    };
+    const label = btn.innerHTML;
+    btn.disabled = true;
+    btn.textContent = "Sending…";
+    fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(payload),
+    })
+      .then((r) => r.json().catch(() => ({})).then((j) => (r.ok && j.success ? j : Promise.reject(j))))
+      .then(() => {
+        form.querySelectorAll("input:not([type=hidden]):not([type=radio]):not(.hp), textarea").forEach((f) => {
+          if (f.type === "checkbox") f.checked = false; else f.value = "";
+        });
+        ok.style.display = "block"; ok.focus();
+      })
+      .catch(() => { err.style.display = "block"; err.focus(); })
+      .finally(() => { btn.disabled = false; btn.innerHTML = label; });
   });
 })();

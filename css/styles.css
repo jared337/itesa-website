@@ -858,3 +858,9 @@ ol.steps { list-style: none; padding: 0; margin: 0; }
 .why-list li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 20px; height: 20px; border-radius: 50%; background: rgba(0,166,182,.14); color: var(--teal-deep); font-size: 12px; font-weight: 700; display: grid; place-items: center; }
 .dark .why-list li::before { color: var(--teal-bright); }
 @media (max-width: 760px) { .why-list { grid-template-columns: 1fr; } }
+
+/* ---------- Web3Forms states ---------- */
+.enquiry .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.form-error { display: none; padding: 18px 20px; border-radius: 10px; background: #fdecec; color: #8a1c1c; font-weight: 500; }
+.form-error a { color: inherit; text-decoration: underline; }
+.enquiry button[disabled] { opacity: .7; cursor: wait; }
