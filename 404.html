@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Page not found | ITESA</title>
+<script>
+(function(){
+  var p = location.pathname.toLowerCase(), t = "/";
+  var rules = [
+    [/about/, "/about.html"], [/contact/, "/contact.html"],
+    [/event|festival|crowd/, "/industries-events.html"],
+    [/trail|cycl/, "/industries-trails-cycling.html"],
+    [/street|precinct|pedestrian|vehicle|smart-cit/, "/industries-streets-precincts.html"],
+    [/park|open-space/, "/industries-parks-open-spaces.html"],
+    [/retail|store|shop/, "/industries-retail.html"],
+    [/librar|communit/, "/industries-libraries-community.html"],
+    [/universit|campus/, "/industries-universities.html"],
+    [/hospitality|venue/, "/industries-hospitality.html"],
+    [/sensor|temperature|humidity|alta|iot|lorawan/, "/iot-sensors.html"],
+    [/counter|counting|3dpro|footfall|mmwave|wifi|radar|product/, "/people-counters.html"],
+    [/tower/, "/towers.html"], [/light/, "/lighting.html"], [/power|generator/, "/power.html"],
+    [/place|analytic|intelligence|privacy|dashboard/, "/place-performance.html"],
+    [/industr|application|service|solution/, "/industries.html"]
+  ];
+  for (var i = 0; i < rules.length; i++) if (rules[i][0].test(p)) { t = rules[i][1]; break; }
+  location.replace(t);
+})();
+</script>
+</head><body><p>Page not found. <a href="/">Go to the ITESA home page</a>.</p></body></html>
