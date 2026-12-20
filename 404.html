@@ -7,7 +7,7 @@
 (function(){
   var p = location.pathname.toLowerCase(), t = "/";
   var rules = [
-    [/about/, "/about.html"], [/contact/, "/contact.html"],
+    [/^\/(news|blog|20[0-9][0-9])/, "/news/"], [/about/, "/about.html"], [/contact/, "/contact.html"],
     [/event|festival|crowd/, "/industries-events.html"],
     [/trail|cycl/, "/industries-trails-cycling.html"],
     [/street|precinct|pedestrian|vehicle|smart-cit/, "/industries-streets-precincts.html"],
